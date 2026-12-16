@@ -8,7 +8,7 @@ Proyecto del módulo **IPE II** (2º DAW, Sagrado Corazón Jesuitas Logroño), e
 
 ## Páginas
 
-| Página | Qué se puede hacer |
+| Página | Qué se puede hacer | 
 |---|---|
 | `index.html` | Portada, cómo funciona, ocasiones, prendas destacadas, calculadora de ganancias para quien publica, Punto RopaVecina y preguntas frecuentes |
 | `catalogo.html` | Catálogo con búsqueda y filtros por tipo, ocasión y talla, y orden por precio o valoración |
