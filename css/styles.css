@@ -1,0 +1,219 @@
+/* =====================================================
+   RopaVecina · estilos del prototipo
+   Paleta y tipografías de la marca (ver apartado 5)
+   ===================================================== */
+:root {
+  --granate: #4B1A2E;
+  --granate-medio: #7A2E4A;
+  --rosa: #F4D9D6;
+  --rosa-fuerte: #C2477A;
+  --rosa-suave: #F2A6C4;
+  --crema: #FBF6F1;
+  --texto: #2B1820;
+  --texto-suave: #6B4554;
+  --borde: #E6D3D3;
+  --radio: 16px;
+  --sombra: 0 6px 20px rgba(75, 26, 46, .08);
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--crema); color: var(--texto); font: 16px/1.6 "Inter", system-ui, sans-serif; overflow-x: clip; }
+img, svg { display: block; max-width: 100%; }
+a { color: var(--rosa-fuerte); }
+h1, h2, h3 { font-family: "Fraunces", Georgia, serif; color: var(--granate); line-height: 1.1; margin: 0 0 16px; text-wrap: balance; }
+h1 { font-size: clamp(34px, 5.5vw, 54px); }
+h2 { font-size: clamp(26px, 3.6vw, 36px); }
+h3 { font-size: 20px; }
+p { margin: 0 0 14px; }
+
+.contenedor { width: min(1180px, 100% - 40px); margin-inline: auto; }
+.contenedor-estrecho { width: min(760px, 100% - 40px); }
+.banda { padding: clamp(48px, 7vw, 88px) 0; }
+.banda-rosa { background: var(--rosa); }
+.banda-granate { background: var(--granate); color: #fff; }
+.banda-granate h2 { color: #fff; }
+
+.saltar { position: absolute; left: -999px; }
+.saltar:focus { left: 12px; top: 12px; z-index: 100; background: #fff; padding: 8px 14px; border-radius: 8px; }
+:focus-visible { outline: 3px solid var(--rosa-fuerte); outline-offset: 3px; }
+
+/* ---------- Botones ---------- */
+.boton {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 0 26px; border-radius: 99px;
+  background: var(--granate); color: #fff; border: 2px solid var(--granate);
+  font: 600 16px "Inter", sans-serif; text-decoration: none; cursor: pointer;
+  transition: background .2s, transform .2s;
+}
+.boton:hover { background: var(--granate-medio); border-color: var(--granate-medio); transform: translateY(-1px); }
+.boton-borde { background: transparent; color: var(--granate); }
+.boton-borde:hover { background: var(--granate); color: #fff; }
+.boton-pequeno { min-height: 40px; padding: 0 20px; }
+.boton-ancho { width: 100%; }
+.botones { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0; }
+
+/* ---------- Cabecera ---------- */
+.aviso-lanzamiento { background: var(--rosa-fuerte); color: #fff; text-align: center; font-size: 14px; padding: 8px 16px; }
+.cabecera { position: sticky; top: 0; z-index: 10; background: rgba(251, 246, 241, .95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--borde); }
+.cabecera-fila { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 72px; }
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.logo svg { width: 40px; height: 40px; }
+.logo span { font: 700 26px "Fraunces", serif; color: var(--granate); letter-spacing: -.5px; }
+.logo em { font-style: normal; color: var(--rosa-fuerte); }
+.logo-claro span { color: #fff; }
+.logo-claro em { color: var(--rosa-suave); }
+.menu { display: flex; align-items: center; gap: 26px; }
+.menu a:not(.boton) { color: var(--texto); text-decoration: none; font-weight: 500; }
+.menu a:not(.boton):hover, .menu a[aria-current] { color: var(--rosa-fuerte); }
+.menu-boton { display: none; }
+
+@media (max-width: 860px) {
+  .menu-boton { display: block; min-height: 44px; padding: 0 18px; border-radius: 99px; border: 2px solid var(--granate); background: none; color: var(--granate); font: 600 15px "Inter", sans-serif; }
+  .menu { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; background: var(--crema); border-bottom: 1px solid var(--borde); padding: 8px 20px 20px; box-shadow: var(--sombra); }
+  .menu.abierto { display: flex; }
+  .menu a:not(.boton) { padding: 14px 0; border-bottom: 1px solid var(--borde); }
+  .menu .boton { margin-top: 16px; }
+}
+
+/* ---------- Portada ---------- */
+.hero { padding: clamp(40px, 6vw, 80px) 0; background: linear-gradient(180deg, var(--crema) 0%, var(--rosa) 100%); }
+.hero-rejilla { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; }
+.entrada { font-size: 19px; color: var(--texto-suave); max-width: 34em; }
+.ventajas-mini { display: flex; flex-wrap: wrap; gap: 8px 20px; list-style: none; padding: 0; margin: 0; color: var(--granate); font-weight: 600; font-size: 15px; }
+.ventajas-mini li::before { content: "✓ "; color: var(--rosa-fuerte); }
+
+.hero-ilustracion { position: relative; background: #fff; border-radius: 48% 48% var(--radio) var(--radio) / 30% 30% var(--radio) var(--radio); box-shadow: var(--sombra); padding: 16% 6% 8%; }
+.burro svg { width: 100%; height: auto; overflow: visible; }
+.colgada { transform-box: view-box; animation: balanceo 4s ease-in-out infinite alternate; }
+.colgada:nth-child(2n) { animation-delay: -2s; }
+@keyframes balanceo { from { transform: rotate(-2deg); } to { transform: rotate(2deg); } }
+.etiqueta-flotante { position: absolute; right: -14px; bottom: 9%; display: grid; gap: 2px; background: #fff; border-radius: 14px; padding: 14px 18px; box-shadow: 0 12px 30px rgba(75, 26, 46, .18); font-size: 13px; color: var(--texto-suave); }
+.etiqueta-flotante strong { font: 700 16px "Fraunces", serif; color: var(--granate); }
+.etiqueta-precio { justify-self: start; margin-top: 6px; background: var(--rosa-fuerte); color: #fff; font-weight: 600; border-radius: 99px; padding: 2px 10px; }
+@media (max-width: 560px) { .etiqueta-flotante { right: 8px; bottom: -18px; } }
+@media (prefers-reduced-motion: reduce) { .colgada { animation: none; } }
+
+/* ---------- Cómo funciona ---------- */
+.pasos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; list-style: none; padding: 0; margin: 32px 0 0; }
+.pasos li { background: #fff; border-radius: var(--radio); padding: 28px; box-shadow: var(--sombra); }
+.paso-num { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--rosa); color: var(--granate); font: 700 20px "Fraunces", serif; margin-bottom: 16px; }
+.pasos p { color: var(--texto-suave); margin: 0; }
+
+/* ---------- Chips y tarjetas ---------- */
+.chips, .etiquetas { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 48px; }
+.etiquetas { margin: 18px 0 8px; }
+.chip { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 99px; background: #fff; color: var(--granate); text-decoration: none; font-weight: 500; border: 2px solid transparent; }
+a.chip:hover { border-color: var(--rosa-fuerte); }
+.chip-fijo { min-height: 34px; padding: 0 14px; background: var(--rosa); font-size: 14px; }
+
+.titulo-fila { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 20px; margin-bottom: 24px; }
+.titulo-fila h1, .titulo-fila h2 { margin: 0; }
+.enlace-flecha { font-weight: 600; text-decoration: none; }
+.contador { color: var(--texto-suave); margin: 0; }
+
+.rejilla-tarjetas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr)); gap: 22px; }
+.tarjeta { background: #fff; border-radius: var(--radio); overflow: hidden; box-shadow: var(--sombra); transition: transform .2s, box-shadow .2s; }
+.tarjeta:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(75, 26, 46, .14); }
+.tarjeta-enlace { display: block; color: inherit; text-decoration: none; }
+.tarjeta-imagen { background: var(--crema); padding: 14px 30px 4px; aspect-ratio: 4 / 4.4; }
+.tarjeta-imagen svg { width: 100%; height: 100%; }
+.tarjeta-cuerpo { padding: 16px 18px 18px; }
+.tarjeta h3 { font-size: 18px; margin-bottom: 4px; }
+.tarjeta-datos { color: var(--texto-suave); font-size: 14px; margin-bottom: 10px; }
+.tarjeta-pie { display: flex; justify-content: space-between; align-items: baseline; margin: 0; }
+.precio { font: 700 22px "Fraunces", serif; color: var(--granate); white-space: nowrap; }
+.precio small, .ficha-precio small { font: 500 14px "Inter", sans-serif; color: var(--texto-suave); }
+.estrellas { color: #B8860B; font-weight: 600; font-size: 14px; white-space: nowrap; }
+
+/* ---------- Publica y calculadora ---------- */
+.dos-columnas { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+.lista-check { list-style: none; padding: 0; margin: 0 0 28px; }
+.lista-check li { padding: 8px 0 8px 32px; position: relative; }
+.lista-check li::before { content: "✓"; position: absolute; left: 0; top: 7px; width: 22px; height: 22px; border-radius: 50%; background: var(--rosa); color: var(--granate); display: grid; place-items: center; font-size: 13px; font-weight: 700; }
+.calculadora { background: #fff; border-radius: 24px; padding: 32px; box-shadow: var(--sombra); border-top: 6px solid var(--rosa-fuerte); }
+.calculadora label { display: flex; justify-content: space-between; gap: 10px; font-weight: 600; margin-top: 18px; }
+.calculadora output { color: var(--rosa-fuerte); white-space: nowrap; }
+.calculadora input[type="range"] { width: 100%; accent-color: var(--rosa-fuerte); height: 32px; }
+.calc-resultado { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 24px 0 8px; padding-top: 20px; border-top: 1px solid var(--borde); }
+.calc-resultado strong { font: 700 clamp(32px, 5vw, 44px) "Fraunces", serif; color: var(--granate); white-space: nowrap; }
+.nota { font-size: 13px; color: var(--texto-suave); margin: 0; }
+
+/* ---------- Punto físico ---------- */
+.horario { margin: 0; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .2); border-radius: var(--radio); padding: 8px 28px; }
+.horario div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 20px; padding: 16px 0; border-bottom: 1px solid rgba(255, 255, 255, .15); }
+.horario div:last-child { border: 0; }
+.horario dt { font-weight: 600; }
+.horario dd { margin: 0; color: var(--rosa); }
+
+/* ---------- FAQ ---------- */
+details { background: #fff; border-radius: 12px; margin-bottom: 12px; box-shadow: var(--sombra); }
+summary { cursor: pointer; padding: 18px 22px; font-weight: 600; color: var(--granate); list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; color: var(--rosa-fuerte); font-size: 22px; line-height: 1; }
+details[open] summary::after { content: "–"; }
+details p { padding: 0 22px 18px; margin: 0; color: var(--texto-suave); }
+
+/* ---------- Catálogo ---------- */
+.catalogo { display: grid; grid-template-columns: 260px 1fr; gap: 32px; align-items: start; }
+.filtros { position: sticky; top: 96px; background: #fff; border-radius: var(--radio); padding: 22px; box-shadow: var(--sombra); display: grid; gap: 6px; }
+.filtros label { font-weight: 600; font-size: 14px; margin-top: 10px; }
+.filtros input, .filtros select, .reserva select {
+  width: 100%; min-height: 44px; padding: 0 12px; font: 16px "Inter", sans-serif; color: var(--texto);
+  border: 2px solid var(--borde); border-radius: 10px; background: #fff;
+}
+.filtros input:focus, .filtros select:focus, .reserva select:focus { outline: none; border-color: var(--rosa-fuerte); }
+.filtros .boton { margin-top: 16px; }
+.vacio { grid-column: 1 / -1; text-align: center; padding: 48px 20px; background: #fff; border-radius: var(--radio); }
+
+/* ---------- Ficha de prenda ---------- */
+.migas { font-size: 14px; color: var(--texto-suave); margin-bottom: 20px; }
+.ficha-rejilla { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.ficha-imagen { background: #fff; border-radius: 24px; padding: 40px 15%; box-shadow: var(--sombra); position: sticky; top: 96px; }
+.ficha-sub { color: var(--texto-suave); }
+.ficha-precio { font: 700 40px "Fraunces", serif; color: var(--granate); margin-bottom: 18px; }
+.ficha-rejilla h2 { font-size: 22px; margin-top: 28px; }
+.medidas { border-collapse: collapse; width: 100%; max-width: 360px; }
+.medidas th, .medidas td { text-align: left; padding: 10px 0; border-bottom: 1px solid var(--borde); }
+.medidas td { text-align: right; font-weight: 600; }
+.reserva { background: #fff; border-radius: var(--radio); padding: 24px; margin: 28px 0; box-shadow: var(--sombra); display: grid; gap: 6px; }
+.reserva label { font-weight: 600; font-size: 14px; margin-top: 8px; }
+.reserva-total { font-size: 18px; margin: 16px 0 0; }
+.reserva-total strong { font: 700 26px "Fraunces", serif; color: var(--granate); }
+.reserva-nota { font-size: 13px; color: var(--texto-suave); }
+.propietaria { display: flex; align-items: center; gap: 14px; }
+.avatar { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--rosa-fuerte); color: #fff; font: 700 22px "Fraunces", serif; }
+
+/* ---------- Pie ---------- */
+.pie { background: var(--granate); color: var(--rosa); padding: 56px 0 24px; }
+.pie-rejilla { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 32px; }
+.pie h3 { color: #fff; font-size: 17px; }
+.pie a { color: #fff; }
+.pie .logo { margin-bottom: 12px; }
+.pie-final { text-align: center; font-size: 13px; margin: 40px 0 0; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .15); }
+
+/* ---------- Diálogo ---------- */
+.dialogo { border: 0; border-radius: 20px; padding: 32px; max-width: min(420px, 90vw); box-shadow: 0 20px 60px rgba(0, 0, 0, .3); }
+.dialogo::backdrop { background: rgba(43, 24, 32, .5); }
+.dialogo p { color: var(--texto-suave); }
+
+/* ---------- Adaptación a tablet y móvil ---------- */
+@media (max-width: 900px) {
+  .hero-rejilla, .dos-columnas, .ficha-rejilla { grid-template-columns: 1fr; gap: 36px; }
+  .catalogo { grid-template-columns: 1fr; }
+  .filtros, .ficha-imagen { position: static; }
+  .ficha-imagen { max-width: 420px; margin-inline: auto; width: 100%; }
+  .pasos { grid-template-columns: 1fr; }
+  .pie-rejilla { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .rejilla-tarjetas { grid-template-columns: 1fr 1fr; gap: 14px; }
+  .tarjeta-imagen { padding: 10px 16px 2px; }
+  .tarjeta-cuerpo { padding: 12px; }
+  .tarjeta h3 { font-size: 15px; }
+  .precio { font-size: 18px; }
+  .tarjeta-pie { flex-wrap: wrap; gap: 2px 8px; }
+  .pie-rejilla { grid-template-columns: 1fr; }
+  .botones .boton { flex: 1 1 auto; padding: 0 18px; white-space: nowrap; }
+}

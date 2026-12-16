@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RopaVecina · Alquila la ropa de tu barrio</title>
+  <meta name="description" content="Alquila trajes, vestidos y ropa de fiesta a tus vecinos de Logroño para bodas, comuniones, graduaciones o cenas. O gana dinero con la ropa que no usas.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-pagina="inicio">
+  <div id="cabecera"></div>
+
+  <main id="principal">
+    <!-- Portada -->
+    <section class="hero">
+      <div class="contenedor hero-rejilla">
+        <div>
+          <h1>Viste la ocasión. Alquila la ropa de tu barrio.</h1>
+          <p class="entrada">Trajes, vestidos y ropa de fiesta de tus vecinos de Logroño para bodas, comuniones o cenas. Por mucho menos de lo que cuesta comprarla.</p>
+          <div class="botones">
+            <a href="catalogo.html" class="boton">Ver catálogo</a>
+            <a href="#publica" class="boton boton-borde">Publicar mi ropa</a>
+          </div>
+          <ul class="ventajas-mini">
+            <li>Desde 3 €/día</li><li>Seguro ante daños</li><li>Prendas revisadas</li>
+          </ul>
+        </div>
+        <div class="hero-ilustracion" aria-hidden="true">
+          <div id="barra-hero" class="burro"></div>
+          <div class="etiqueta-flotante">
+            <strong>Vestido midi rosa</strong>
+            <span>Talla S · El Cubo · ★ 5.0</span>
+            <span class="etiqueta-precio">7 €/día</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cómo funciona -->
+    <section class="banda" id="como-funciona">
+      <div class="contenedor">
+        <h2>Cómo funciona</h2>
+        <ol class="pasos">
+          <li><span class="paso-num">1</span><h3>Encuentra tu prenda</h3><p>Filtra por talla, ocasión y barrio. Cada anuncio muestra las medidas reales, no solo la talla.</p></li>
+          <li><span class="paso-num">2</span><h3>Reserva y recoge</h3><p>Paga de forma segura y recoge la prenda en mano o en el Punto RopaVecina del centro.</p></li>
+          <li><span class="paso-num">3</span><h3>Disfruta y devuelve</h3><p>Úsala en tu evento y devuélvela. Nosotros nos encargamos de revisarla y vaporizarla.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Ocasiones y destacadas -->
+    <section class="banda banda-rosa">
+      <div class="contenedor">
+        <h2>¿Para qué ocasión?</h2>
+        <div class="chips" id="ocasiones"></div>
+        <div class="titulo-fila">
+          <h2>Prendas destacadas</h2>
+          <a href="catalogo.html" class="enlace-flecha">Ver todo el catálogo →</a>
+        </div>
+        <div class="rejilla-tarjetas" id="destacadas"></div>
+      </div>
+    </section>
+
+    <!-- Para quien publica -->
+    <section class="banda" id="publica">
+      <div class="contenedor dos-columnas">
+        <div>
+          <h2>Gana dinero con la ropa que no usas</h2>
+          <p>¿Tienes un vestido o un traje que solo te pusiste una vez? Publícalo en dos minutos y alquílalo a tus vecinos.</p>
+          <ul class="lista-check">
+            <li>Te quedas con el <strong>80 %</strong> de cada alquiler.</li>
+            <li>Si la prenda vuelve dañada, el <strong>seguro</strong> lo cubre.</li>
+            <li>Revisamos y limpiamos la prenda en cada alquiler.</li>
+            <li>Lanzamiento: <strong>0 % de comisión</strong> en tus 3 primeros alquileres.</li>
+          </ul>
+          <a href="#" class="boton" data-prototipo>Publicar una prenda</a>
+        </div>
+        <div class="calculadora">
+          <h3>¿Cuánto podrías ganar?</h3>
+          <label for="calc-precio">Precio por día <output id="calc-precio-valor"></output></label>
+          <input type="range" id="calc-precio" min="3" max="15" step="1" value="8">
+          <label for="calc-alquileres">Alquileres <output id="calc-alquileres-valor"></output></label>
+          <input type="range" id="calc-alquileres" min="1" max="8" step="1" value="2">
+          <p class="calc-resultado"><span>Ganarías al mes</span><strong id="calc-resultado"></strong></p>
+          <p class="nota">Cálculo con alquileres de 3 días y el 20 % de comisión de RopaVecina.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Punto físico -->
+    <section class="banda banda-granate" id="punto">
+      <div class="contenedor dos-columnas">
+        <div>
+          <h2>Punto RopaVecina</h2>
+          <p>Nuestro local en el centro de Logroño, junto a Vara de Rey. Aquí puedes dejar y recoger prendas, probártelas antes de llevártelas y resolver cualquier duda.</p>
+          <p><strong>C/ Duques de Nájera 10-12, local · 26005 Logroño</strong></p>
+        </div>
+        <dl class="horario">
+          <div><dt>Lunes a viernes</dt><dd>10:00 – 14:00 · 17:00 – 20:30</dd></div>
+          <div><dt>Sábados</dt><dd>10:00 – 14:00</dd></div>
+          <div><dt>Domingos</dt><dd>Cerrado</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Preguntas frecuentes -->
+    <section class="banda" id="faq">
+      <div class="contenedor contenedor-estrecho">
+        <h2>Preguntas frecuentes</h2>
+        <details><summary>¿Y si la prenda no me queda bien?</summary><p>Cada anuncio indica las medidas reales. Además, puedes probártela en el Punto RopaVecina antes de llevártela.</p></details>
+        <details><summary>¿Quién limpia la ropa?</summary><p>Revisamos y vaporizamos cada prenda antes y después del alquiler. Si necesita tintorería, lo indicamos en el anuncio.</p></details>
+        <details><summary>¿Qué pasa si se estropea?</summary><p>Todos los alquileres incluyen un seguro que cubre los daños, así que ni tú ni la otra persona perdéis dinero.</p></details>
+        <details><summary>¿Cuánto cuesta publicar?</summary><p>Publicar es gratis. Solo nos quedamos un 20 % cuando alquilas una prenda.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <div id="pie"></div>
+  <script src="js/datos.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
